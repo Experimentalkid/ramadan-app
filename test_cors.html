@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test</title></head>
+<body>
+<script>
+  async function test() {
+    try {
+      const res = await fetch('https://alquran-api.pages.dev/api/quran?lang=en');
+      const text = await res.text();
+      document.body.innerHTML = 'Success: ' + text.substring(0, 100);
+    } catch (e) {
+      document.body.innerHTML = 'Error: ' + e.message;
+    }
+  }
+  test();
+</script>
+</body>
+</html>
